@@ -25,7 +25,7 @@ class AtlasMultiImageToBase64:
     RETURN_TYPES = ("STRING", "INT")
     RETURN_NAMES = ("references", "count")
 
-    MAX_IMAGES = 8
+    MAX_IMAGES = 30
 
     @classmethod
     def INPUT_TYPES(cls):
