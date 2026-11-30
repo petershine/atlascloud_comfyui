@@ -154,6 +154,6 @@ class AtlasSeedance25FlashReferenceToVideo:
                 f"Unexpected output type for prediction {prediction_id}: {type(first).__name__} {first!r}"
             )
 
-        model_prefix = _MODEL_PREFIXES[model] if custom_prefix == "" else custom_prefix
+        combined_prefix = f"{custom_prefix}{_MODEL_PREFIXES[model]}"
 
-        return (first, prediction_id, payload, model_prefix)
+        return (first, prediction_id, payload, combined_prefix)
