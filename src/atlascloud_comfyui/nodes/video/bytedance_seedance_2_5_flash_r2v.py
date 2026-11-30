@@ -64,6 +64,10 @@ class AtlasSeedance25FlashReferenceToVideo:
                     ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9", "adaptive"],
                     {"default": "adaptive", "tooltip": "Aspect ratio (adaptive = auto)"},
                 ),
+                "omni_reference_task_type": (
+                    ["auto", "reference", "edit", "extend"],
+                    {"default": "auto", "tooltip": "'reference' generates a new video from reference images/videos/audio and puts no extra constraints on ratio or duration. 'edit' edits an existing video and requires exactly one reference_videos entry of 4-30s, ratio 'adaptive', and duration -1. 'extend' extends an existing video and requires exactly one reference_videos entry and ratio 'adaptive'."}
+                    ),
                 "generate_audio": ("BOOLEAN", {"default": True, "tooltip": "Generate audio"}),
                 "watermark": ("BOOLEAN", {"default": False, "tooltip": "Add watermark"}),
                 "return_last_frame": ("BOOLEAN", {"default": False, "tooltip": "Return last frame (if supported)"}),
@@ -98,6 +102,7 @@ class AtlasSeedance25FlashReferenceToVideo:
         duration: int = 5,
         resolution: str = "720p",
         ratio: str = "adaptive",
+        omni_reference_task_type: str = "auto",
         generate_audio: bool = True,
         watermark: bool = False,
         return_last_frame: bool = False,
@@ -118,6 +123,7 @@ class AtlasSeedance25FlashReferenceToVideo:
             "duration": int(duration),
             "resolution": resolution,
             "ratio": ratio,
+            "omni_reference_task_type": omni_reference_task_type,
             "generate_audio": bool(generate_audio),
             "watermark": bool(watermark),
             "return_last_frame": bool(return_last_frame),
