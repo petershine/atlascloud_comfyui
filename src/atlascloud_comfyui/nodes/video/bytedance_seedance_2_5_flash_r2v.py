@@ -4,14 +4,17 @@ from typing import Any, Dict, List, Tuple
 
 from ..auth.atlas_client_node import AtlasClientHandle
 
-_DURATIONS = [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+_DURATIONS = [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
 
 MODEL_ID_SEEDANCE_25_FLASH_R2V = "bytedance/seedance-2.5-flash/reference-to-video"
 MODEL_ID_SEEDANCE_25_R2V = "bytedance/seedance-2.5/reference-to-video"
-_MODELS = [MODEL_ID_SEEDANCE_25_FLASH_R2V, MODEL_ID_SEEDANCE_25_R2V]
+MODEL_ID_HAPPYWAN_R2V = "alibaba/happywan/reference-to-video"
+_MODELS = [MODEL_ID_SEEDANCE_25_FLASH_R2V, MODEL_ID_SEEDANCE_25_R2V, MODEL_ID_HAPPYWAN_R2V]
+
 _MODEL_PREFIXES = {
 MODEL_ID_SEEDANCE_25_FLASH_R2V: "Seedance25flash_R2V", 
 MODEL_ID_SEEDANCE_25_R2V: "Seedance25_R2V",
+MODEL_ID_HAPPYWAN_R2V: "HappyWan_R2V",
 }
 
 class AtlasSeedance25FlashReferenceToVideo:
@@ -142,6 +145,13 @@ class AtlasSeedance25FlashReferenceToVideo:
             payload["reference_images"] = ref_imgs
         if ref_vids:
             payload["reference_videos"] = ref_vids
+
+
+        if model is MODEL_ID_HAPPYWAN_R2V:
+            payload["aspect_ratio"] = payload["ratio"]
+            del payload["ratio"]
+
+
 
         prediction_id = client.generate_video(payload)
         result = client.poll_prediction(
