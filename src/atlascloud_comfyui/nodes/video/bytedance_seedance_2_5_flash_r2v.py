@@ -6,23 +6,39 @@ from ..auth.atlas_client_node import AtlasClientHandle
 
 _DURATIONS = [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
 
+
+MODEL_ID_SEEDANCE_26_FLASH_R2V = "bytedance/seedance-2.6-flash/reference-to-video"
+MODEL_ID_SEEDANCE_26_R2V = "bytedance/seedance-2.6/reference-to-video"
 MODEL_ID_SEEDANCE_25_FLASH_R2V = "bytedance/seedance-2.5-flash/reference-to-video"
 MODEL_ID_SEEDANCE_25_R2V = "bytedance/seedance-2.5/reference-to-video"
 MODEL_ID_SEEDANCE_US_25_R2V = "bytedance/seedance-2.5-us/reference-to-video"
 
 MODEL_ID_HAPPYWAN_R2V = "alibaba/happywan/reference-to-video"
 MODEL_ID_HAPPYWAN_EDIT = "alibaba/happywan/video-edit"
+MODEL_ID_HAPPYWAN_PRIME_EDIT = "alibaba/happywan-prime/video-edit"
 
 MODEL_ID_MAGI2_R2V = "sand-ai/magi-2/reference-to-video"
 
-_MODELS = [MODEL_ID_SEEDANCE_25_FLASH_R2V, MODEL_ID_SEEDANCE_25_R2V, MODEL_ID_SEEDANCE_US_25_R2V, MODEL_ID_HAPPYWAN_R2V, MODEL_ID_HAPPYWAN_EDIT, MODEL_ID_MAGI2_R2V]
+_MODELS = [
+MODEL_ID_SEEDANCE_26_FLASH_R2V,
+MODEL_ID_SEEDANCE_26_R2V,
+MODEL_ID_SEEDANCE_25_FLASH_R2V, 
+MODEL_ID_SEEDANCE_25_R2V, 
+MODEL_ID_SEEDANCE_US_25_R2V, 
+MODEL_ID_HAPPYWAN_R2V, 
+MODEL_ID_HAPPYWAN_EDIT, 
+MODEL_ID_HAPPYWAN_PRIME_EDIT,
+MODEL_ID_MAGI2_R2V]
 
 _MODEL_PREFIXES = {
+MODEL_ID_SEEDANCE_26_FLASH_R2V: "Seedance26flash_R2V",
+MODEL_ID_SEEDANCE_26_R2V: "Seedance26_R2V",
 MODEL_ID_SEEDANCE_25_FLASH_R2V: "Seedance25flash_R2V", 
 MODEL_ID_SEEDANCE_25_R2V: "Seedance25_R2V",
 MODEL_ID_SEEDANCE_US_25_R2V: "Seedance_US_25_R2V",
 MODEL_ID_HAPPYWAN_R2V: "HappyWan_R2V",
 MODEL_ID_HAPPYWAN_EDIT: "HappyWan_EDIT",
+MODEL_ID_HAPPYWAN_PRIME_EDIT: "HappyWanPrime_EDIT",
 MODEL_ID_MAGI2_R2V:"Magi2_R2V",
 }
 
@@ -128,6 +144,12 @@ class AtlasSeedance25FlashReferenceToVideo:
         if not ref_imgs and not ref_vids:
             raise RuntimeError("Provide at least one reference image or reference video")
 
+
+        if model == MODEL_ID_SEEDANCE_26_FLASH_R2V or model == MODEL_ID_SEEDANCE_26_R2V:
+            if resolution == "480p":
+                raise RuntimeError(f"[Seedance 2.6] minimum resolution should be 720p instead of {resolution}")
+
+
         client = atlas_client.client
 
         payload: Dict[str, Any] = {
@@ -158,7 +180,7 @@ class AtlasSeedance25FlashReferenceToVideo:
 
         payload["aspect_ratio"] = payload["ratio"]
 
-        if model == MODEL_ID_HAPPYWAN_EDIT:
+        if model == MODEL_ID_HAPPYWAN_EDIT or model == MODEL_ID_HAPPYWAN_PRIME_EDIT or omni_reference_task_type == "edit":
             payload["video"] = ref_vids[0]
             payload["duration"] = -1
 
