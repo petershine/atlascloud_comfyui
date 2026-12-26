@@ -42,7 +42,7 @@ MODEL_ID_HAPPYWAN_PRIME_EDIT: "HappyWanPrime_EDIT",
 MODEL_ID_MAGI2_R2V:"Magi2_R2V",
 }
 
-class AtlasSeedance25FlashReferenceToVideo:
+class AtlasUniversalVideo:
     CATEGORY = "AtlasCloud/Video"
     FUNCTION = "run"
     RETURN_TYPES = ("STRING", "STRING", "DICT", "STRING")
